@@ -3,374 +3,1534 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Descargar PrestaHD Pro — Google Play, Android e iPhone</title>
-  <meta name="description" content="Descarga PrestaHD Pro v85.24 desde Google Play Store o ábrela al instante en iPhone y PC. Agenda de cobranza, control de clientes, recibos y caja." />
-  <meta name="theme-color" content="#05070a" />
+  <title>PrestaHD Pro — Sitio Oficial | Agenda de Cobranza, Clientes y Caja</title>
+  <meta name="description" content="Sitio oficial de PrestaHD Pro v85.24. Controla tu cartera de clientes, cuotas, recibos por WhatsApp, trabajadores en vivo y cierre de caja con Corte Z en Android, iPhone y PC." />
+  <meta name="theme-color" content="#04080e" />
+  <meta property="og:title" content="PrestaHD Pro — App Oficial de Cobranza y Agenda" />
+  <meta property="og:description" content="Descarga oficial para Android (Google Play), iPhone y PC. Prueba 7 días gratis sin tarjeta." />
+  <meta property="og:image" content="https://danielhdpro.github.io/landing/hero-phone.webp" />
+  <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #05070a;
-      --card: #0d131c;
-      --card-2: #111926;
+      --bg: #04080e;
+      --bg-2: #071019;
+      --surface: rgba(13, 21, 33, 0.78);
+      --surface-solid: #0c1420;
+      --surface-2: #111c2c;
       --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(0, 214, 159, 0.36);
       --primary: #00d69f;
-      --primary-2: #00a884;
+      --primary-dark: #00a884;
       --cyan: #06b6d4;
+      --amber: #f59e0b;
       --text: #f8fafc;
       --sub: #94a3b8;
+      --muted: #64748b;
+      --radius: 20px;
+      --max: 1140px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      min-height: 100%;
-      background: radial-gradient(circle at 50% -10%, rgba(0, 214, 159, 0.16), transparent 52%), var(--bg);
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap {
-      max-width: 460px;
+
+    /* Ambient background canvas */
+    .bg-aura {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 70% 50% at 15% -5%, rgba(0, 214, 159, 0.14), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 88% 10%, rgba(6, 182, 212, 0.12), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 50% 105%, rgba(0, 168, 132, 0.09), transparent 60%);
+    }
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent 72%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent 72%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
       margin: 0 auto;
-      padding: 26px 18px 40px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 15px;
+      padding: 0 20px;
     }
-    .brand {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 9px;
+
+    /* Sticky Glass Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(4, 8, 14, 0.78);
+      border-bottom: 1px solid var(--border);
     }
-    .logo-ring {
-      width: 84px;
-      height: 84px;
-      border-radius: 24px;
-      padding: 4px;
-      background: linear-gradient(135deg, #00d69f, #06b6d4);
-      box-shadow: 0 14px 36px rgba(0, 214, 159, 0.25);
-    }
-    .logo-ring img {
-      width: 100%;
-      height: 100%;
-      border-radius: 20px;
-      display: block;
-      object-fit: cover;
-      background: #05070a;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      color: var(--primary);
-      background: rgba(0, 214, 159, 0.12);
-      border: 1px solid rgba(0, 214, 159, 0.35);
-      padding: 5px 12px;
-      border-radius: 999px;
-    }
-    h1 {
-      font-size: 26px;
-      font-weight: 900;
-      letter-spacing: -0.5px;
-      line-height: 1.15;
-    }
-    .subtitle {
-      font-size: 13.5px;
-      color: var(--sub);
-      line-height: 1.45;
-      max-width: 360px;
-    }
-    .card {
-      width: 100%;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    }
-    .card-highlight {
-      border-color: rgba(0, 214, 159, 0.38);
-      background: linear-gradient(180deg, rgba(0, 214, 159, 0.06), var(--card) 45%);
-    }
-    .section-tag {
-      font-size: 11px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--primary);
+    .nav-inner {
+      height: 68px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
     }
-    .section-tag span.badge {
-      background: rgba(0, 214, 159, 0.16);
-      padding: 3px 8px;
-      border-radius: 999px;
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .nav-brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(0, 214, 159, 0.5);
+      box-shadow: 0 4px 16px rgba(0, 214, 159, 0.25);
+    }
+    .nav-brand-title {
+      font-weight: 900;
+      font-size: 17px;
+      letter-spacing: -0.4px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .ver-pill {
       font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0, 214, 159, 0.14);
+      color: var(--primary);
+      border: 1px solid rgba(0, 214, 159, 0.35);
     }
-    .btn {
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      color: var(--sub);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-sm:active { transform: scale(0.97); }
+    .btn-ghost {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.11); }
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #031510;
+      box-shadow: 0 6px 20px rgba(0, 214, 159, 0.28);
+    }
+    .btn-emerald:hover { box-shadow: 0 8px 26px rgba(0, 214, 159, 0.42); }
+
+    /* Hero Section */
+    .hero {
+      padding: 54px 0 46px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 44px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(0, 214, 159, 0.1);
+      border: 1px solid rgba(0, 214, 159, 0.32);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      margin-bottom: 18px;
+    }
+    .eyebrow .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 10px var(--primary);
+    }
+    .hero h1 {
+      font-size: clamp(32px, 4.6vw, 54px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -1.4px;
+      margin-bottom: 18px;
+    }
+    .grad-text {
+      background: linear-gradient(135deg, #00f5b8 0%, #00d69f 48%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc {
+      font-size: 16.5px;
+      color: var(--sub);
+      max-width: 540px;
+      margin-bottom: 26px;
+      line-height: 1.6;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .btn-lg {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 24px;
+      border-radius: 15px;
+      font-size: 15px;
+      font-weight: 900;
+      text-decoration: none;
+      transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.18s ease;
+      cursor: pointer;
+    }
+    .btn-lg:hover { transform: translateY(-2px); }
+    .btn-lg:active { transform: translateY(0) scale(0.985); }
+    .btn-lg-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #031510;
+      box-shadow: 0 12px 32px rgba(0, 214, 159, 0.34);
+    }
+    .btn-lg-primary:hover { box-shadow: 0 16px 38px rgba(0, 214, 159, 0.48); }
+    .btn-lg-cyan {
+      background: rgba(6, 182, 212, 0.13);
+      border: 1.5px solid rgba(6, 182, 212, 0.45);
+      color: #67e8f9;
+    }
+    .btn-lg-cyan:hover { background: rgba(6, 182, 212, 0.22); }
+    .hero-sublink {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sub);
+      text-decoration: none;
+      margin-bottom: 24px;
+    }
+    .hero-sublink:hover { color: var(--primary); }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+    .trust-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .trust-check { color: var(--primary); font-weight: 900; }
+
+    /* Hero 3D Visual */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 82%;
+      height: 82%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 214, 159, 0.28), rgba(6, 182, 212, 0.12) 45%, transparent 72%);
+      filter: blur(28px);
+      z-index: 0;
+    }
+    .visual-frame {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 470px;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 214, 159, 0.25);
+      background: #050a0f;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+      animation: floatY 5.5s ease-in-out infinite;
+    }
+    .visual-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    /* Stats Strip */
+    .stats-bar {
+      margin: 10px 0 64px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .stat-item {
+      text-align: center;
+      position: relative;
+    }
+    .stat-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: -8px;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background: var(--border);
+    }
+    .stat-val {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.6px;
+      color: var(--text);
+    }
+    .stat-val span { color: var(--primary); }
+    .stat-lbl {
+      font-size: 12.5px;
+      color: var(--sub);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* Generic Section Headers */
+    section.block {
+      padding: 58px 0;
+    }
+    .sec-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 38px;
+    }
+    .sec-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .sec-head h2 {
+      font-size: clamp(25px, 3.6vw, 38px);
+      font-weight: 900;
+      letter-spacing: -0.9px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .sec-head p {
+      font-size: 15px;
+      color: var(--sub);
+    }
+
+    /* Download Hub */
+    .device-banner {
+      display: none;
+      max-width: 740px;
+      margin: -14px auto 24px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(0, 214, 159, 0.1);
+      border: 1px solid rgba(0, 214, 159, 0.34);
+      color: #a7f3d0;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .dl-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 0.9fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .dl-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .dl-card:hover { border-color: rgba(255, 255, 255, 0.2); }
+    .dl-card.featured {
+      border: 1.5px solid var(--border-strong);
+      background: linear-gradient(180deg, rgba(0, 214, 159, 0.08), rgba(13, 21, 33, 0.92) 48%);
+      box-shadow: 0 20px 50px rgba(0, 214, 159, 0.12);
+    }
+    .dl-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .dl-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 214, 159, 0.14);
+      color: var(--primary);
+      border: 1px solid rgba(0, 214, 159, 0.3);
+    }
+    .dl-badge {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 214, 159, 0.16);
+      color: var(--primary);
+      border: 1px solid rgba(0, 214, 159, 0.35);
+    }
+    .dl-card h3 {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+    }
+    .dl-card p.desc {
+      font-size: 13px;
+      color: var(--sub);
+      line-height: 1.5;
+    }
+    .step-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 13px 14px;
+      border-radius: 13px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13.5px;
+      transition: transform 0.12s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .step-btn:active { transform: scale(0.985); }
+    .step-circle {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 900;
+    }
+    .step-btn small {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.82;
+      margin-top: 1px;
+    }
+    .step-1 {
+      background: rgba(0, 214, 159, 0.13);
+      border: 1.5px solid rgba(0, 214, 159, 0.5);
+      color: #d1fae5;
+    }
+    .step-1 .step-circle { background: rgba(0, 214, 159, 0.22); color: var(--primary); }
+    .step-1.done {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #10b981;
+      color: #6ee7b7;
+    }
+    .step-2 {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #031510;
+      box-shadow: 0 10px 26px rgba(0, 214, 159, 0.3);
+    }
+    .step-2 .step-circle { background: rgba(3, 21, 16, 0.16); color: #031510; }
+    .step-2.pulse {
+      animation: pulseGlow 1.5s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0, 214, 159, 0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(0, 214, 159, 0); }
+    }
+    .btn-card-cyan {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       padding: 14px 16px;
-      border-radius: 14px;
+      border-radius: 13px;
       text-decoration: none;
       font-weight: 900;
-      font-size: 14.5px;
-      letter-spacing: 0.2px;
-      text-align: center;
-      transition: transform 0.12s ease, opacity 0.12s ease;
-      cursor: pointer;
-    }
-    .btn:active { transform: scale(0.985); opacity: 0.92; }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: #031510;
-      box-shadow: 0 10px 26px rgba(0, 214, 159, 0.28);
-    }
-    .btn-play {
-      background: linear-gradient(135deg, #22c55e, #15803d);
+      font-size: 14px;
+      background: linear-gradient(135deg, #06b6d4, #0284c7);
       color: #ffffff;
-      box-shadow: 0 8px 22px rgba(34, 197, 94, 0.26);
+      box-shadow: 0 10px 24px rgba(6, 182, 212, 0.25);
     }
-    .btn-outline-green {
-      background: rgba(0, 214, 159, 0.12);
-      border: 1.5px solid rgba(0, 214, 159, 0.55);
-      color: #a7f3d0;
-    }
-    .btn-web {
-      background: rgba(6, 182, 212, 0.14);
-      border: 1px solid rgba(6, 182, 212, 0.45);
-      color: #67e8f9;
-    }
-    .btn-apk {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      color: #e2e8f0;
-    }
-    .btn-sub {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      opacity: 0.85;
-      margin-top: 2px;
-    }
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 2px;
-      font-size: 11px;
-      color: var(--sub);
-      text-align: center;
-    }
-    .meta-chip {
-      flex: 1;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 5px;
-    }
-    .meta-chip strong {
-      display: block;
-      color: var(--text);
-      font-size: 12px;
-      margin-bottom: 2px;
-    }
-    .device-tip {
+    .btn-card-dark {
       width: 100%;
-      background: rgba(0, 214, 159, 0.08);
-      border: 1px solid rgba(0, 214, 159, 0.25);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      color: #a7f3d0;
-      text-align: center;
-      display: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 16px;
+      border-radius: 13px;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text);
     }
-    .mini-note {
-      font-size: 12px;
+    .btn-card-dark:hover { background: rgba(255, 255, 255, 0.13); }
+    .mini-checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.2px;
       color: var(--sub);
-      line-height: 1.4;
-      text-align: center;
     }
-    .features {
+    .mini-checklist li::before {
+      content: "✓ ";
+      color: var(--primary);
+      font-weight: 900;
+    }
+
+    /* Bento Features */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 214, 159, 0.35);
+    }
+    .bento-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      background: rgba(0, 214, 159, 0.12);
+      color: var(--primary);
+      border: 1px solid rgba(0, 214, 159, 0.25);
+    }
+    .bento-card h3 {
+      font-size: 16.5px;
+      font-weight: 800;
+      margin-bottom: 7px;
+      letter-spacing: -0.2px;
+    }
+    .bento-card p {
+      font-size: 13.5px;
+      color: var(--sub);
+      line-height: 1.55;
+    }
+
+    /* Product Showcase Alternating Rows */
+    .showcase-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      width: 100%;
-    }
-    .feat {
-      background: var(--card);
+      align-items: center;
+      gap: 44px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      font-size: 12px;
-      color: var(--sub);
-      line-height: 1.35;
+      border-radius: 28px;
+      padding: 36px;
+      margin-bottom: 24px;
     }
-    .feat strong {
+    .showcase-img {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #050a0f;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+    }
+    .showcase-img img {
+      width: 100%;
+      height: auto;
       display: block;
-      color: var(--text);
-      font-size: 12.5px;
-      margin-bottom: 2px;
     }
-    .support {
+    .showcase-copy h3 {
+      font-size: clamp(22px, 2.8vw, 31px);
+      font-weight: 900;
+      letter-spacing: -0.7px;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+    .showcase-copy p {
+      font-size: 14.5px;
+      color: var(--sub);
+      margin-bottom: 18px;
+    }
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 22px;
+    }
+    .bullet-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+    .bullet-dot {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: rgba(0, 214, 159, 0.16);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 12px;
+      margin-top: 1px;
+    }
+
+    /* Pricing Section */
+    .trial-strip {
+      max-width: 780px;
+      margin: 0 auto 28px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(0, 214, 159, 0.14), rgba(6, 182, 212, 0.12));
+      border: 1px solid rgba(0, 214, 159, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      position: relative;
+    }
+    .price-card.popular {
+      border: 1.5px solid var(--primary);
+      background: linear-gradient(180deg, rgba(0, 214, 159, 0.09), rgba(13, 21, 33, 0.94) 55%);
+      box-shadow: 0 22px 54px rgba(0, 214, 159, 0.14);
+    }
+    .pop-ribbon {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #031510;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .price-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--sub);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .price-amount {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 8px 0 4px;
+    }
+    .price-amount strong {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -1.2px;
+    }
+    .price-old {
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: line-through;
+      font-weight: 700;
+    }
+    .price-period {
+      font-size: 12.5px;
+      color: var(--sub);
+    }
+    .team-addon {
+      background: var(--surface);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      border-radius: 18px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .team-addon strong { font-size: 15px; display: block; margin-bottom: 2px; }
+    .team-addon span { font-size: 13px; color: var(--sub); }
+
+    /* FAQ Accordion */
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      text-align: left;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .faq-q .chev {
+      flex-shrink: 0;
+      color: var(--primary);
+      font-size: 18px;
+      transition: transform 0.2s ease;
+    }
+    .faq-item.open .faq-q .chev { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.26s ease;
+      padding: 0 20px;
+      font-size: 13.8px;
+      color: var(--sub);
+      line-height: 1.6;
+    }
+    .faq-item.open .faq-a {
+      max-height: 260px;
+      padding: 0 20px 18px;
+    }
+
+    /* Final CTA Card */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(0, 214, 159, 0.16), rgba(6, 182, 212, 0.12) 55%, rgba(13, 21, 33, 0.95));
+      border: 1px solid var(--border-strong);
+      border-radius: 28px;
+      padding: 46px 28px;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 214, 159, 0.12);
+    }
+    .cta-box h2 {
+      font-size: clamp(24px, 3.6vw, 38px);
+      font-weight: 900;
+      letter-spacing: -0.8px;
+      margin-bottom: 10px;
+    }
+    .cta-box p {
+      font-size: 15px;
+      color: #cbd5e1;
+      max-width: 540px;
+      margin: 0 auto 24px;
+    }
+    .cta-btns {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 64px;
+      border-top: 1px solid var(--border);
+      background: rgba(4, 8, 14, 0.85);
+      padding: 36px 0 42px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a {
+      color: var(--sub);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .footer-links a:hover { color: var(--primary); }
+    .copyright {
+      width: 100%;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Floating WhatsApp Button */
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      margin-top: 4px;
-      padding: 10px 16px;
+      padding: 12px 16px;
       border-radius: 999px;
-      background: rgba(37, 211, 102, 0.14);
-      border: 1px solid rgba(37, 211, 102, 0.35);
-      color: #4ade80;
+      background: linear-gradient(135deg, #25D366, #16a34a);
+      color: #ffffff;
+      font-weight: 900;
       font-size: 13px;
-      font-weight: 800;
       text-decoration: none;
+      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.4);
+      transition: transform 0.15s ease;
     }
-    footer {
-      font-size: 11.5px;
-      color: #64748b;
-      text-align: center;
-      margin-top: 2px;
+    .wa-float:hover { transform: translateY(-2px); }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 32px; }
+      .hero-desc { margin-left: auto; margin-right: auto; }
+      .hero-ctas, .trust-row { justify-content: center; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2)::after { display: none; }
+      .dl-grid { grid-template-columns: 1fr; }
+      .bento-grid { grid-template-columns: repeat(2, 1fr); }
+      .showcase-row { grid-template-columns: 1fr; padding: 24px 20px; gap: 24px; }
+      .showcase-row.reverse .showcase-img { order: 2; }
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .nav-inner { height: 62px; }
+      .btn-ghost { display: none; }
+      .hero { padding: 34px 0 28px; }
+      .hero-ctas .btn-lg { width: 100%; }
+      .bento-grid { grid-template-columns: 1fr; }
+      section.block { padding: 42px 0; }
+      .wa-float span.wa-txt { display: none; }
+      .wa-float { padding: 14px; }
     }
   </style>
 </head>
 <body>
-  <main class="wrap" id="mainWrap">
-    <div class="brand">
-      <div class="logo-ring">
+  <div class="bg-aura"></div>
+  <div class="bg-grid"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="nav-brand">
         <img src="/icon-192.png" alt="PrestaHD Pro" />
+        <span class="nav-brand-title">
+          PrestaHD Pro
+          <span class="ver-pill">v85.24</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#descargar">Descargar</a>
+        <a href="#funciones">Funciones</a>
+        <a href="#recibos">Recibos</a>
+        <a href="#planes">Planes</a>
+        <a href="#faq">Preguntas</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://danielhdpro.github.io/" class="btn-sm btn-ghost">Abrir Web</a>
+        <a href="#descargar" class="btn-sm btn-emerald">Descargar Gratis</a>
       </div>
-      <span class="pill">● Versión Oficial v85.24 · Google Play & Web</span>
-      <h1>PrestaHD Pro</h1>
-      <p class="subtitle">
-        Tu agenda inteligente de cobranza, clientes, recibos por WhatsApp, trabajadores y cierre de caja en tiempo real.
-      </p>
     </div>
+  </header>
 
-    <div id="deviceTip" class="device-tip"></div>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="dot"></span>
+          App Oficial · Android (Google Play), iPhone y PC
+        </div>
+        <h1>
+          Tu agenda de cobranza y caja, <span class="grad-text">simple y profesional.</span>
+        </h1>
+        <p class="hero-desc">
+          Deja el cuaderno atrás. Organiza tus clientes, cuotas diarias o semanales, envía recibos profesionales por WhatsApp, supervisa a tu equipo y realiza tu cierre de caja con Corte Z al instante.
+        </p>
 
-    <!-- Opción 1: Google Play Store (Oficial con actualizaciones automáticas) -->
-    <section class="card card-highlight" id="playCard">
-      <div class="section-tag">
-        <span>▶ Google Play Store (Android)</span>
-        <span class="badge">Recomendado</span>
-      </div>
-      <p class="mini-note">
-        Activa tu acceso en 1 toque y descarga directo desde <strong>Google Play Store</strong> con actualizaciones automáticas:
-      </p>
+        <div class="hero-ctas">
+          <a href="#descargar" class="btn-lg btn-lg-primary">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.36.6 1.24 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/></svg>
+            Descargar en Google Play
+          </a>
+          <a href="https://danielhdpro.github.io/" class="btn-lg btn-lg-cyan">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            Usar en iPhone / PC
+          </a>
+        </div>
 
-      <a
-        class="btn btn-outline-green"
-        href="https://groups.google.com/g/prestahd-acceso"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span>
-          1️⃣ Paso 1: Activar acceso (Unirme)
-          <span class="btn-sub">Solo pulsa "Unirme al grupo" y regresa aquí</span>
-        </span>
-      </a>
+        <a
+          class="hero-sublink"
+          href="https://github.com/DanielHDPRO/DanielHDPRO.github.io/releases/latest/download/PrestaHD-Pro.apk"
+        >
+          ⬇ ¿Prefieres descarga directa? Bajar APK Android v85.24 (42 MB) →
+        </a>
 
-      <a
-        class="btn btn-primary"
-        href="https://play.google.com/apps/testing/com.prestahd.pro"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span>
-          2️⃣ Paso 2: Descargar en Google Play
-          <span class="btn-sub">Pulsa "Convertirse en tester" → Instalar desde Play Store</span>
-        </span>
-      </a>
-
-      <div class="meta-row">
-        <div class="meta-chip"><strong>Play Store</strong>App verificada</div>
-        <div class="meta-chip"><strong>Auto-Update</strong>Siempre al día</div>
-        <div class="meta-chip"><strong>20 Monedas</strong>ES · EN · PT</div>
-      </div>
-    </section>
-
-    <!-- Opción 2: iPhone / PC Web + Descarga directa APK -->
-    <section class="card" id="otherCard">
-      <div class="section-tag" style="color: #67e8f9;">
-        <span>Otras opciones de acceso</span>
+        <div class="trust-row">
+          <span><span class="trust-check">✓</span> 7 días gratis sin tarjeta</span>
+          <span><span class="trust-check">✓</span> 20 países y monedas</span>
+          <span><span class="trust-check">✓</span> Funciona sin internet</span>
+          <span><span class="trust-check">✓</span> Respaldo en la nube 24/7</span>
+        </div>
       </div>
 
-      <a id="btnWeb" class="btn btn-web" href="https://danielhdpro.github.io/">
-        <span>
-          📱 Usar en iPhone / iPad / PC
-          <span class="btn-sub">Entra al instante desde el navegador sin descargar</span>
-        </span>
-      </a>
+      <div class="hero-visual">
+        <div class="hero-glow"></div>
+        <div class="visual-frame">
+          <img src="/landing/hero-phone.webp" alt="Vista previa 3D de PrestaHD Pro en celular" loading="eager" />
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <a
-        id="btnApk"
-        class="btn btn-apk"
-        href="https://github.com/DanielHDPRO/DanielHDPRO.github.io/releases/latest/download/PrestaHD-Pro.apk"
-      >
-        <span>
-          ⬇ Descarga directa Android (APK v85.24)
-          <span class="btn-sub">Alternativa 1 clic sin Play Store (42 MB)</span>
-        </span>
-      </a>
-    </section>
+  <!-- KPI Trust Strip -->
+  <div class="container">
+    <div class="stats-bar reveal">
+      <div class="stat-item">
+        <div class="stat-val">20<span>+</span></div>
+        <div class="stat-lbl">Países y monedas oficiales</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">3 <span>Idiomas</span></div>
+        <div class="stat-lbl">Español · English · Português</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">100<span>%</span></div>
+        <div class="stat-lbl">Sincronizado en la nube</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">7 <span>Días</span></div>
+        <div class="stat-lbl">Prueba PRO gratuita</div>
+      </div>
+    </div>
+  </div>
 
-    <section class="features">
-      <div class="feat"><strong>📒 Agenda y Tarjetas</strong>Control exacto diario, semanal, quincenal y mensual.</div>
-      <div class="feat"><strong>🧾 Recibos WhatsApp</strong>Envía comprobantes y avisos de retraso en 1 toque.</div>
-      <div class="feat"><strong>💼 Cierre de Caja</strong>Corte Z a 0.00 con historial guardado por turno.</div>
-      <div class="feat"><strong>👥 Equipo en Vivo</strong>Supervisa cobradores y recaudación al instante.</div>
-    </section>
+  <!-- Download Center -->
+  <section class="block" id="descargar">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Centro de Descarga Oficial</span>
+        <h2>Elige cómo quieres usar PrestaHD Pro</h2>
+        <p>Descarga oficial en Google Play Store sin dar correos previos, instala el APK directo o entra al instante desde iPhone y PC.</p>
+      </div>
 
-    <a
-      class="support"
-      href="https://wa.me/51993857248?text=Hola%2C%20necesito%20ayuda%20para%20instalar%20PrestaHD%20Pro"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      💬 ¿Necesitas ayuda? Soporte por WhatsApp
-    </a>
+      <div id="deviceBanner" class="device-banner"></div>
 
-    <footer>PrestaHD Pro · v85.24 · Compatible con Android, iPhone y PC</footer>
-  </main>
+      <div class="dl-grid" id="dlGrid">
+        <!-- Card 1: Google Play Store -->
+        <div class="dl-card featured reveal" id="cardPlay">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="dl-top">
+              <div class="dl-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.36.6 1.24 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/></svg>
+              </div>
+              <span class="dl-badge">Recomendado · Play Store</span>
+            </div>
+            <h3>Google Play Store (Android)</h3>
+            <p class="desc">
+              Acceso oficial con <strong>actualizaciones automáticas</strong>. Solo haz estos 2 toques (no necesitas enviarnos tu correo):
+            </p>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a
+              id="step1Btn"
+              class="step-btn step-1"
+              href="https://groups.google.com/g/prestahd-acceso"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="step-circle" id="step1Num">1</span>
+              <span>
+                Paso 1: Activar acceso gratuito
+                <small>Pulsa "Unirme al grupo" y regresa a esta página</small>
+              </span>
+            </a>
+
+            <a
+              id="step2Btn"
+              class="step-btn step-2"
+              href="https://play.google.com/apps/testing/com.prestahd.pro"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="step-circle">2</span>
+              <span>
+                Paso 2: Instalar en Google Play
+                <small>Pulsa "Convertirse en tester" → Descargar en Play Store</small>
+              </span>
+            </a>
+          </div>
+
+          <ul class="mini-checklist">
+            <li>Actualizaciones automáticas de Google Play</li>
+            <li>Verificado y firmado oficialmente (v85.24)</li>
+          </ul>
+        </div>
+
+        <!-- Card 2: iPhone / iPad / PC Web -->
+        <div class="dl-card reveal" id="cardWeb">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="dl-top">
+              <div class="dl-icon" style="background:rgba(6,182,212,0.14);color:#67e8f9;border-color:rgba(6,182,212,0.3);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <span class="dl-badge" style="background:rgba(6,182,212,0.14);color:#67e8f9;border-color:rgba(6,182,212,0.35);">iPhone · iPad · PC</span>
+            </div>
+            <h3>Versión Web App</h3>
+            <p class="desc">
+              Entra al instante desde Safari, Chrome o Edge con todas las funciones sincronizadas con tu cuenta en tiempo real.
+            </p>
+          </div>
+
+          <a class="btn-card-cyan" href="https://danielhdpro.github.io/">
+            🌐 Abrir PrestaHD Web ahora
+          </a>
+
+          <ul class="mini-checklist">
+            <li>En iPhone: Compartir → Agregar a pantalla de inicio</li>
+            <li>Vista escritorio completa para Windows y Mac</li>
+            <li>Misma cuenta y nube que tu celular Android</li>
+          </ul>
+        </div>
+
+        <!-- Card 3: Direct APK -->
+        <div class="dl-card reveal" id="cardApk">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="dl-top">
+              <div class="dl-icon" style="background:rgba(245,158,11,0.14);color:#fbbf24;border-color:rgba(245,158,11,0.3);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </div>
+              <span class="dl-badge" style="background:rgba(245,158,11,0.14);color:#fbbf24;border-color:rgba(245,158,11,0.35);">1 Clic · Sin Tienda</span>
+            </div>
+            <h3>APK Directo (Android)</h3>
+            <p class="desc">
+              ¿Prefieres instalar sin usar Play Store? Descarga el archivo oficial firmado <strong>v85.24</strong> directamente en 1 clic.
+            </p>
+          </div>
+
+          <a
+            class="btn-card-dark"
+            href="https://github.com/DanielHDPRO/DanielHDPRO.github.io/releases/latest/download/PrestaHD-Pro.apk"
+          >
+            ⬇ Descargar PrestaHD-Pro.apk (42 MB)
+          </a>
+
+          <ul class="mini-checklist">
+            <li>Descarga instantánea en 1 toque</li>
+            <li>Abre el archivo → Permitir fuente → Instalar</li>
+            <li>Misma firma criptográfica oficial</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Features Grid -->
+  <section class="block" id="funciones">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Todo en Una Sola App</span>
+        <h2>Diseñada para trabajar rápido en la calle y en oficina</h2>
+        <p>Cada herramienta está pensada para ahorrar horas de cálculo manual y evitar pérdidas o errores en tu caja diaria.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card reveal">
+          <div class="bento-ico">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <h3>Agenda y Tarjetas Inteligentes</h3>
+          <p>Calendarios diarios, semanales, quincenales y mensuales con control de domingos, historial completo y reprogramación flexible.</p>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-ico">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          </div>
+          <h3>Recibos y Avisos por WhatsApp</h3>
+          <p>Envía comprobantes profesionales en imagen PNG al instante: pagos al día, reprogramaciones y avisos formales de retraso en rojo.</p>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-ico">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
+          </div>
+          <h3>Cierre de Caja con Corte Z</h3>
+          <p>Archiva cada turno en <strong>Cierres Guardados</strong> y reinicia tu caja a 0.00 sin borrar pagos de clientes. Desglose Efectivo, Yape/Plin y Banco.</p>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-ico">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Equipo y Cobradores en Vivo</h3>
+          <p>Asigna rutas y clientes a tus trabajadores, controla su meta diaria en tiempo real y cuadra su efectivo a entregar sin confusiones.</p>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-ico">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </div>
+          <h3>Alertas Inteligentes Sin Spam</h3>
+          <p>Recibe recordatorios en orden de prioridad (primero atrasados, luego cobros del día) de 6 AM a 10 PM con regla inteligente de domingos.</p>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-ico">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Seguridad, PIN y Modo Offline</h3>
+          <p>Protege tu cuenta con PIN o huella, trabaja aunque te quedes sin señal y exporta respaldos en Excel o JSON cuando quieras.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Showcases -->
+  <section class="block" id="recibos" style="padding-top: 16px;">
+    <div class="container">
+      <div class="showcase-row reveal">
+        <div class="showcase-img">
+          <img src="/landing/receipts-preview.webp" alt="Recibos profesionales y avisos de retraso de PrestaHD Pro" loading="lazy" />
+        </div>
+        <div class="showcase-copy">
+          <span class="sec-tag">Imagen Profesional Ante Tus Clientes</span>
+          <h3>Comprobantes digitales y avisos de retraso en 1 solo toque</h3>
+          <p>Eleva la seriedad de tu negocio enviando comprobantes claros por WhatsApp que detallan fechas cubiertas, saldo restante y progreso real.</p>
+          <ul class="bullet-list">
+            <li><span class="bullet-dot">✓</span><div><strong>Comprobante Al Día (Verde):</strong> muestra monto recibido, método, fechas cubiertas y saldo exacto.</div></li>
+            <li><span class="bullet-dot">✓</span><div><strong>Aviso Oficial de Retraso (Rojo):</strong> calcula automáticamente días de retraso, cuotas vencidas y monto exigible.</div></li>
+            <li><span class="bullet-dot">✓</span><div><strong>Compatible con 20 países:</strong> formatea automáticamente tu moneda y el prefijo internacional de WhatsApp.</div></li>
+          </ul>
+          <a href="#descargar" class="btn-sm btn-emerald" style="padding:12px 20px;font-size:14px;">Probarlo gratis 7 días →</a>
+        </div>
+      </div>
+
+      <div class="showcase-row reverse reveal" id="multiplataforma">
+        <div class="showcase-copy">
+          <span class="sec-tag">Sincronización en Tiempo Real</span>
+          <h3>Empieza en tu celular y sigue en iPhone o computadora</h3>
+          <p>Tu información vive segura en la nube. Si cambias o pierdes tu teléfono, inicias sesión en otro equipo y toda tu cartera aparece intacta al segundo.</p>
+          <ul class="bullet-list">
+            <li><span class="bullet-dot">✓</span><div><strong>Android Nativo:</strong> app fluida y veloz disponible en Google Play Store y APK directo.</div></li>
+            <li><span class="bullet-dot">✓</span><div><strong>iPhone y iPad:</strong> versión Web App adaptada a pantalla completa con envío de recibos PNG.</div></li>
+            <li><span class="bullet-dot">✓</span><div><strong>Computadora (Windows / Mac):</strong> vista de escritorio amplia para revisar cartera, reportes y cierres.</div></li>
+          </ul>
+          <a href="https://danielhdpro.github.io/" class="btn-sm btn-ghost" style="padding:12px 20px;font-size:14px;border-color:rgba(6,182,212,0.45);color:#67e8f9;">Abrir Versión Web ahora →</a>
+        </div>
+        <div class="showcase-img">
+          <img src="/landing/multi-device.webp" alt="PrestaHD Pro funcionando en PC, Android e iPhone" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="block" id="planes">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Planes Transparentes</span>
+        <h2>Empieza gratis y crece a tu ritmo</h2>
+        <p>Sin contratos ni cargos sorpresa. Prueba todas las funciones PRO durante 7 días sin ingresar tarjeta.</p>
+      </div>
+
+      <div class="trial-strip reveal">
+        <span>⚡ <strong>Prueba PRO gratuita de 7 días</strong> incluida al crear tu cuenta</span>
+        <a href="#descargar" class="btn-sm btn-emerald">Comenzar Gratis</a>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card reveal">
+          <div>
+            <div class="price-name">Mensual PRO</div>
+            <div class="price-amount">
+              <strong>S/ 29.99</strong>
+            </div>
+            <div class="price-period">Por 30 días · Clientes ilimitados</div>
+            <ul class="mini-checklist" style="margin-top:16px;">
+              <li>Cartera y recibos WhatsApp ilimitados</li>
+              <li>Cierre de Caja Corte Z + Historial</li>
+              <li>Android + iPhone + PC en la nube</li>
+              <li>Alertas inteligentes y modo offline</li>
+            </ul>
+          </div>
+          <a
+            class="btn-card-dark"
+            href="https://wa.me/51993857248?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Plan%20Mensual%20PRO%20de%20PrestaHD%20Pro"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Consultar / Activar</a>
+        </div>
+
+        <div class="price-card popular reveal">
+          <div class="pop-ribbon">Más Elegido</div>
+          <div>
+            <div class="price-name" style="color:var(--primary);">Trimestral PRO</div>
+            <div class="price-amount">
+              <strong>S/ 79.99</strong>
+              <span class="price-old">S/ 89.97</span>
+            </div>
+            <div class="price-period">Por 3 meses · Ahorro garantizado</div>
+            <ul class="mini-checklist" style="margin-top:16px;">
+              <li>Todo lo incluido en Mensual PRO</li>
+              <li>Respaldos Excel y JSON ilimitados</li>
+              <li>Soporte prioritario por WhatsApp</li>
+              <li>Todas las actualizaciones incluidas</li>
+            </ul>
+          </div>
+          <a
+            class="btn-lg btn-lg-primary"
+            style="width:100%;padding:13px 16px;font-size:14px;"
+            href="https://wa.me/51993857248?text=Hola%2C%20quiero%20activar%20el%20Plan%20Trimestral%20PRO%20de%20PrestaHD%20Pro"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Activar Trimestral</a>
+        </div>
+
+        <div class="price-card reveal">
+          <div>
+            <div class="price-name">Semestral PRO</div>
+            <div class="price-amount">
+              <strong>S/ 149.99</strong>
+              <span class="price-old">S/ 179.94</span>
+            </div>
+            <div class="price-period">Por 6 meses · Máximo ahorro</div>
+            <ul class="mini-checklist" style="margin-top:16px;">
+              <li>Todo lo incluido en Trimestral PRO</li>
+              <li>El menor costo por mes del mercado</li>
+              <li>Soporte VIP directo con el equipo</li>
+              <li>Acceso anticipado a mejoras</li>
+            </ul>
+          </div>
+          <a
+            class="btn-card-dark"
+            href="https://wa.me/51993857248?text=Hola%2C%20quiero%20activar%20el%20Plan%20Semestral%20PRO%20de%20PrestaHD%20Pro"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Consultar / Activar</a>
+        </div>
+      </div>
+
+      <div class="team-addon reveal">
+        <div>
+          <strong>👥 ¿Tienes cobradores o trabajadores en ruta?</strong>
+          <span>Agrega cupos de trabajador cuando quieras con supervisión en tiempo real, metas diarias y cierre de efectivo por cobrador.</span>
+        </div>
+        <a
+          class="btn-sm btn-ghost"
+          style="border-color:rgba(6,182,212,0.45);color:#67e8f9;"
+          href="https://wa.me/51993857248?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20cupos%20de%20Trabajadores%20en%20PrestaHD%20Pro"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Cotizar Equipo →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section class="block" id="faq">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Preguntas Frecuentes</span>
+        <h2>Resolvemos tus dudas al instante</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open reveal">
+          <button class="faq-q" type="button">
+            <span>¿Cómo descargo desde Google Play Store sin dar mi correo?</span>
+            <span class="chev">+</span>
+          </button>
+          <div class="faq-a">
+            Es automático y toma 15 segundos: arriba en la sección <strong>Google Play Store</strong> tocas el <strong>Paso 1</strong> (solo pulsas "Unirme al grupo"), regresas aquí y tocas el <strong>Paso 2</strong> ("Convertirse en tester" → Instalar desde Google Play). Así recibes todas las actualizaciones oficiales automáticamente.
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-q" type="button">
+            <span>¿Funciona en iPhone, iPad y computadora?</span>
+            <span class="chev">+</span>
+          </button>
+          <div class="faq-a">
+            Sí. Toca <strong>Usar en iPhone / PC</strong> para abrir nuestra Web App oficial. En iPhone solo toca <em>Compartir → Agregar a pantalla de inicio</em> y quedará con su ícono igual que una app instalada, sincronizada con tu misma cuenta en la nube.
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-q" type="button">
+            <span>¿Qué pasa si cambio de teléfono o se me daña el celular?</span>
+            <span class="chev">+</span>
+          </button>
+          <div class="faq-a">
+            No pierdes absolutamente nada. Todos tus clientes, cuotas, pagos e historial de cierres de caja se respaldan automáticamente en la nube. Al iniciar sesión en un celular o PC nuevo, recuperas toda tu cartera en segundos.
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-q" type="button">
+            <span>¿Funciona en mi país y con mi moneda local?</span>
+            <span class="chev">+</span>
+          </button>
+          <div class="faq-a">
+            Sí. Desde <em>Configuración → País y Moneda</em> puedes elegir entre 20 países (Perú, Colombia, México, Ecuador, República Dominicana, Chile, Argentina, Brasil, Estados Unidos, España y más), ajustando automáticamente el símbolo de moneda, idioma (ES/EN/PT) y códigos de WhatsApp.
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-q" type="button">
+            <span>¿Al hacer Cierre de Caja (Corte Z) se borran los pagos de mis clientes?</span>
+            <span class="chev">+</span>
+          </button>
+          <div class="faq-a">
+            Nunca. El Corte Z archiva el resumen de tu turno (incluyendo la lista de cobros y gastos) en <strong>Cierres Guardados</strong> y limpia tu caja actual a 0.00 para el siguiente turno, manteniendo intactos todos los pagos, historiales y saldos de tus clientes.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="block" style="padding-top: 12px;">
+    <div class="container">
+      <div class="cta-box reveal">
+        <h2>Toma el control total de tu cartera hoy</h2>
+        <p>Descarga PrestaHD Pro v85.24 ahora y disfruta 7 días gratis con todas las funciones PRO activas.</p>
+        <div class="cta-btns">
+          <a href="#descargar" class="btn-lg btn-lg-primary">▶ Descargar en Google Play</a>
+          <a href="https://danielhdpro.github.io/" class="btn-lg btn-lg-cyan">🌐 Abrir Versión iPhone / PC</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Official Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <a href="#" class="nav-brand">
+          <img src="/icon-192.png" alt="PrestaHD Pro" />
+          <span class="nav-brand-title">PrestaHD Pro</span>
+        </a>
+        <div class="footer-links">
+          <a href="#descargar">Google Play</a>
+          <a href="https://github.com/DanielHDPRO/DanielHDPRO.github.io/releases/latest/download/PrestaHD-Pro.apk">APK Directo</a>
+          <a href="https://danielhdpro.github.io/">Versión Web</a>
+          <a href="https://wa.me/51993857248" target="_blank" rel="noopener noreferrer">Soporte WhatsApp</a>
+        </div>
+      </div>
+      <div class="copyright">
+        <span>© 2026 PrestaHD Pro · Agenda Inteligente de Cobranza, Clientes y Caja.</span>
+        <span>Versión Oficial v85.24 · Android · iPhone · PC</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Support -->
+  <a
+    class="wa-float"
+    href="https://wa.me/51993857248?text=Hola%2C%20quiero%20ayuda%20con%20PrestaHD%20Pro"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Soporte por WhatsApp"
+  >
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zm-8.46 18.3h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.52-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.86 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
+    <span class="wa-txt">Soporte WhatsApp</span>
+  </a>
 
   <script>
     (function () {
+      // 1. Smart OS detection banner & card ordering
       var ua = navigator.userAgent || "";
       var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
       var isAndroid = /Android/i.test(ua);
-      var tip = document.getElementById("deviceTip");
-      var wrap = document.getElementById("mainWrap");
-      var playCard = document.getElementById("playCard");
-      var otherCard = document.getElementById("otherCard");
-      var btnWeb = document.getElementById("btnWeb");
+      var banner = document.getElementById("deviceBanner");
+      var grid = document.getElementById("dlGrid");
+      var cardPlay = document.getElementById("cardPlay");
+      var cardWeb = document.getElementById("cardWeb");
 
-      if (isIOS && tip && wrap && otherCard && playCard && btnWeb) {
-        tip.style.display = "block";
-        tip.innerHTML = "Detectamos <strong>iPhone / iPad</strong>: abre la versión Web abajo y toca <strong>Compartir → Agregar a pantalla de inicio</strong>.";
-        wrap.insertBefore(otherCard, playCard);
-        otherCard.classList.add("card-highlight");
-        playCard.classList.remove("card-highlight");
-        btnWeb.style.background = "linear-gradient(135deg, #00d69f, #00a884)";
-        btnWeb.style.color = "#031510";
-        btnWeb.style.border = "none";
-      } else if (isAndroid && tip) {
-        tip.style.display = "block";
-        tip.innerHTML = "Detectamos <strong>Android</strong>: haz <strong>Paso 1 → Paso 2</strong> para instalar oficial desde Google Play Store.";
+      if (isIOS && banner && grid && cardWeb && cardPlay) {
+        banner.style.display = "block";
+        banner.innerHTML = "📱 Detectamos <strong>iPhone / iPad</strong>: destacamos primero la <strong>Versión Web App</strong> optimizada para Safari.";
+        grid.insertBefore(cardWeb, cardPlay);
+        cardWeb.classList.add("featured");
+        cardPlay.classList.remove("featured");
+      } else if (isAndroid && banner) {
+        banner.style.display = "block";
+        banner.innerHTML = "🤖 Detectamos <strong>Android</strong>: te recomendamos <strong>Google Play Store</strong> (Paso 1 → Paso 2) para recibir actualizaciones automáticas.";
+      }
+
+      // 2. Interactive Google Play Step 1 -> Step 2 progress highlight
+      var step1 = document.getElementById("step1Btn");
+      var step1Num = document.getElementById("step1Num");
+      var step2 = document.getElementById("step2Btn");
+      if (step1 && step2) {
+        step1.addEventListener("click", function () {
+          step1.classList.add("done");
+          if (step1Num) step1Num.textContent = "✓";
+          step2.classList.add("pulse");
+        });
+      }
+
+      // 3. FAQ Accordion
+      document.querySelectorAll(".faq-q").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var item = btn.parentElement;
+          var wasOpen = item.classList.contains("open");
+          document.querySelectorAll(".faq-item").forEach(function (el) { el.classList.remove("open"); });
+          if (!wasOpen) item.classList.add("open");
+        });
+      });
+
+      // 4. Smooth scroll reveal
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+      } else {
+        document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
       }
     })();
   </script>
