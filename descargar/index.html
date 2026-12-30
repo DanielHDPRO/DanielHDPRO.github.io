@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Descargar PrestaHD Pro — App Oficial</title>
-  <meta name="description" content="Descarga PrestaHD Pro v85.24 para Android o ábrela al instante en iPhone y PC. Agenda de cobranza, control de clientes, recibos y caja." />
+  <title>Descargar PrestaHD Pro — Google Play, Android e iPhone</title>
+  <meta name="description" content="Descarga PrestaHD Pro v85.24 desde Google Play Store o ábrela al instante en iPhone y PC. Agenda de cobranza, control de clientes, recibos y caja." />
   <meta name="theme-color" content="#05070a" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -31,22 +31,22 @@
     .wrap {
       max-width: 460px;
       margin: 0 auto;
-      padding: 28px 18px 40px;
+      padding: 26px 18px 40px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 15px;
     }
     .brand {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 10px;
+      gap: 9px;
     }
     .logo-ring {
-      width: 88px;
-      height: 88px;
+      width: 84px;
+      height: 84px;
       border-radius: 24px;
       padding: 4px;
       background: linear-gradient(135deg, #00d69f, #06b6d4);
@@ -75,13 +75,13 @@
       border-radius: 999px;
     }
     h1 {
-      font-size: 27px;
+      font-size: 26px;
       font-weight: 900;
       letter-spacing: -0.5px;
       line-height: 1.15;
     }
     .subtitle {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--sub);
       line-height: 1.45;
       max-width: 360px;
@@ -91,11 +91,31 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .card-highlight {
+      border-color: rgba(0, 214, 159, 0.38);
+      background: linear-gradient(180deg, rgba(0, 214, 159, 0.06), var(--card) 45%);
+    }
+    .section-tag {
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .section-tag span.badge {
+      background: rgba(0, 214, 159, 0.16);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
     }
     .btn {
       width: 100%;
@@ -103,39 +123,55 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 15px 18px;
+      padding: 14px 16px;
       border-radius: 14px;
       text-decoration: none;
       font-weight: 900;
-      font-size: 15px;
+      font-size: 14.5px;
       letter-spacing: 0.2px;
+      text-align: center;
       transition: transform 0.12s ease, opacity 0.12s ease;
       cursor: pointer;
     }
     .btn:active { transform: scale(0.985); opacity: 0.92; }
-    .btn-android {
+    .btn-primary {
       background: linear-gradient(135deg, var(--primary), var(--primary-2));
       color: #031510;
       box-shadow: 0 10px 26px rgba(0, 214, 159, 0.28);
+    }
+    .btn-play {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(34, 197, 94, 0.26);
+    }
+    .btn-outline-green {
+      background: rgba(0, 214, 159, 0.12);
+      border: 1.5px solid rgba(0, 214, 159, 0.55);
+      color: #a7f3d0;
     }
     .btn-web {
       background: rgba(6, 182, 212, 0.14);
       border: 1px solid rgba(6, 182, 212, 0.45);
       color: #67e8f9;
     }
+    .btn-apk {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+    }
     .btn-sub {
       display: block;
       font-size: 11px;
       font-weight: 700;
-      opacity: 0.82;
+      opacity: 0.85;
       margin-top: 2px;
     }
     .meta-row {
       display: flex;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 4px;
-      font-size: 11.5px;
+      padding-top: 2px;
+      font-size: 11px;
       color: var(--sub);
       text-align: center;
     }
@@ -144,12 +180,12 @@
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 6px;
+      padding: 7px 5px;
     }
     .meta-chip strong {
       display: block;
       color: var(--text);
-      font-size: 12.5px;
+      font-size: 12px;
       margin-bottom: 2px;
     }
     .device-tip {
@@ -163,34 +199,12 @@
       text-align: center;
       display: none;
     }
-    .steps-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: 0.2px;
-    }
-    .step {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 13px;
+    .mini-note {
+      font-size: 12px;
       color: var(--sub);
       line-height: 1.4;
+      text-align: center;
     }
-    .step-num {
-      flex-shrink: 0;
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
-      background: rgba(0, 214, 159, 0.16);
-      color: var(--primary);
-      font-weight: 900;
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .step strong { color: var(--text); }
     .features {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -230,17 +244,17 @@
       font-size: 11.5px;
       color: #64748b;
       text-align: center;
-      margin-top: 4px;
+      margin-top: 2px;
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
+  <main class="wrap" id="mainWrap">
     <div class="brand">
       <div class="logo-ring">
         <img src="/icon-192.png" alt="PrestaHD Pro" />
       </div>
-      <span class="pill">● Versión Oficial v85.24 · Descarga Directa</span>
+      <span class="pill">● Versión Oficial v85.24 · Google Play & Web</span>
       <h1>PrestaHD Pro</h1>
       <p class="subtitle">
         Tu agenda inteligente de cobranza, clientes, recibos por WhatsApp, trabajadores y cierre de caja en tiempo real.
@@ -249,46 +263,70 @@
 
     <div id="deviceTip" class="device-tip"></div>
 
-    <section class="card" id="actionsCard">
+    <!-- Opción 1: Google Play Store (Oficial con actualizaciones automáticas) -->
+    <section class="card card-highlight" id="playCard">
+      <div class="section-tag">
+        <span>▶ Google Play Store (Android)</span>
+        <span class="badge">Recomendado</span>
+      </div>
+      <p class="mini-note">
+        Activa tu acceso en 1 toque y descarga directo desde <strong>Google Play Store</strong> con actualizaciones automáticas:
+      </p>
+
       <a
-        id="btnAndroid"
-        class="btn btn-android"
-        href="https://github.com/DanielHDPRO/DanielHDPRO.github.io/releases/latest/download/PrestaHD-Pro.apk"
+        class="btn btn-outline-green"
+        href="https://groups.google.com/g/prestahd-acceso"
+        target="_blank"
+        rel="noopener noreferrer"
       >
         <span>
-          ⬇ Descargar para Android (APK)
-          <span class="btn-sub">Descarga inmediata en 1 clic · Sin correos · v85.24 (42 MB)</span>
+          1️⃣ Paso 1: Activar acceso (Unirme)
+          <span class="btn-sub">Solo pulsa "Unirme al grupo" y regresa aquí</span>
         </span>
       </a>
 
-      <a id="btnWeb" class="btn btn-web" href="https://danielhdpro.github.io/">
+      <a
+        class="btn btn-primary"
+        href="https://play.google.com/apps/testing/com.prestahd.pro"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         <span>
-          📱 Usar en iPhone / iPad / PC
-          <span class="btn-sub">Acceso instantáneo desde el navegador · Sin instalar tienda</span>
+          2️⃣ Paso 2: Descargar en Google Play
+          <span class="btn-sub">Pulsa "Convertirse en tester" → Instalar desde Play Store</span>
         </span>
       </a>
 
       <div class="meta-row">
-        <div class="meta-chip"><strong>100 % Seguro</strong>APK firmado oficial</div>
-        <div class="meta-chip"><strong>Nube Real</strong>Sincronizado 24/7</div>
+        <div class="meta-chip"><strong>Play Store</strong>App verificada</div>
+        <div class="meta-chip"><strong>Auto-Update</strong>Siempre al día</div>
         <div class="meta-chip"><strong>20 Monedas</strong>ES · EN · PT</div>
       </div>
     </section>
 
-    <section class="card">
-      <div class="steps-title">¿Cómo instalar en Android? (30 segundos)</div>
-      <div class="step">
-        <span class="step-num">1</span>
-        <div>Toca el botón verde <strong>Descargar para Android</strong> arriba.</div>
+    <!-- Opción 2: iPhone / PC Web + Descarga directa APK -->
+    <section class="card" id="otherCard">
+      <div class="section-tag" style="color: #67e8f9;">
+        <span>Otras opciones de acceso</span>
       </div>
-      <div class="step">
-        <span class="step-num">2</span>
-        <div>Abre el archivo <strong>PrestaHD-Pro.apk</strong> cuando termine de bajar.</div>
-      </div>
-      <div class="step">
-        <span class="step-num">3</span>
-        <div>Si Android pregunta, activa <strong>Permitir desde esta fuente</strong> y pulsa <strong>Instalar</strong>.</div>
-      </div>
+
+      <a id="btnWeb" class="btn btn-web" href="https://danielhdpro.github.io/">
+        <span>
+          📱 Usar en iPhone / iPad / PC
+          <span class="btn-sub">Entra al instante desde el navegador sin descargar</span>
+        </span>
+      </a>
+
+      <a
+        id="btnApk"
+        class="btn btn-apk"
+        href="https://github.com/DanielHDPRO/DanielHDPRO.github.io/releases/latest/download/PrestaHD-Pro.apk"
+      >
+        <span>
+          ⬇ Descarga directa Android (APK v85.24)
+          <span class="btn-sub">Alternativa 1 clic sin Play Store (42 MB)</span>
+        </span>
+      </a>
     </section>
 
     <section class="features">
@@ -316,23 +354,23 @@
       var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
       var isAndroid = /Android/i.test(ua);
       var tip = document.getElementById("deviceTip");
-      var card = document.getElementById("actionsCard");
-      var btnAndroid = document.getElementById("btnAndroid");
+      var wrap = document.getElementById("mainWrap");
+      var playCard = document.getElementById("playCard");
+      var otherCard = document.getElementById("otherCard");
       var btnWeb = document.getElementById("btnWeb");
 
-      if (isIOS && tip && card && btnWeb && btnAndroid) {
+      if (isIOS && tip && wrap && otherCard && playCard && btnWeb) {
         tip.style.display = "block";
-        tip.innerHTML = "Detectamos <strong>iPhone / iPad</strong>: toca el botón azul abajo y luego <strong>Compartir → Agregar a pantalla de inicio</strong>.";
-        card.insertBefore(btnWeb, btnAndroid);
+        tip.innerHTML = "Detectamos <strong>iPhone / iPad</strong>: abre la versión Web abajo y toca <strong>Compartir → Agregar a pantalla de inicio</strong>.";
+        wrap.insertBefore(otherCard, playCard);
+        otherCard.classList.add("card-highlight");
+        playCard.classList.remove("card-highlight");
         btnWeb.style.background = "linear-gradient(135deg, #00d69f, #00a884)";
         btnWeb.style.color = "#031510";
         btnWeb.style.border = "none";
-        btnAndroid.style.background = "rgba(255,255,255,0.06)";
-        btnAndroid.style.color = "#cbd5e1";
-        btnAndroid.style.boxShadow = "none";
       } else if (isAndroid && tip) {
         tip.style.display = "block";
-        tip.innerHTML = "Detectamos <strong>Android</strong>: toca el botón verde para descargar e instalar en 1 clic.";
+        tip.innerHTML = "Detectamos <strong>Android</strong>: haz <strong>Paso 1 → Paso 2</strong> para instalar oficial desde Google Play Store.";
       }
     })();
   </script>
