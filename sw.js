@@ -1,4 +1,4 @@
-const CACHE_NAME = "prestahd-pro-web-v85.24-iosfix";
+const CACHE_NAME = "prestahd-pro-web-v85.24-iosfix2";
 const CORE_ASSETS = [
   "/",
   "/index.html",
@@ -38,9 +38,19 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  // Never intercept the standalone /descargar landing page or its static assets (avoids 301 redirect ERR_FAILED)
+  if (
+    url.pathname === "/descargar" ||
+    url.pathname.startsWith("/descargar/") ||
+    url.pathname === "/descargar.html" ||
+    url.pathname.startsWith("/landing/")
+  ) {
+    return;
+  }
+
   // Network-first (bypassing HTTP cache on HTML navigations) so viewport/app updates arrive immediately on iPhone Safari
   const networkFetch = req.mode === "navigate"
-    ? fetch(req.url, { cache: "no-store" })
+    ? fetch(req.url, { cache: "no-store", redirect: "follow" })
     : fetch(req);
 
   event.respondWith(
@@ -49,6 +59,14 @@ self.addEventListener("fetch", (event) => {
         if (res && res.status === 200 && res.type === "basic") {
           const clone = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+        }
+        // Prevent browsers from rejecting redirected responses on navigate requests with net::ERR_FAILED
+        if (res && res.redirected && req.mode === "navigate") {
+          return new Response(res.body, {
+            status: res.status,
+            statusText: res.statusText,
+            headers: res.headers,
+          });
         }
         return res;
       })
