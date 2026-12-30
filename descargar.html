@@ -381,7 +381,7 @@
     }
     .dl-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.875fr 0.875fr;
+      grid-template-columns: 1.12fr 0.94fr 0.94fr;
       gap: 14px;
       align-items: stretch;
     }
@@ -907,7 +907,7 @@
       </nav>
       <div class="nav-actions">
         <a href="https://danielhdpro.github.io/" class="btn-sm btn-ghost">Abrir Web</a>
-        <a href="#descargar" class="btn-sm btn-emerald">Descargar Gratis</a>
+        <a href="https://github.com/DanielHDPRO/DanielHDPRO.github.io/releases/latest/download/PrestaHD-Pro.apk" class="btn-sm btn-emerald">⬇ Descargar App</a>
       </div>
     </div>
   </header>
@@ -928,9 +928,12 @@
         </p>
 
         <div class="hero-ctas">
-          <a href="#descargar" class="btn-lg btn-lg-primary">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.36.6 1.24 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/></svg>
-            Descargar en Google Play
+          <a
+            href="https://github.com/DanielHDPRO/DanielHDPRO.github.io/releases/latest/download/PrestaHD-Pro.apk"
+            class="btn-lg btn-lg-primary"
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Descargar Android (1 Clic)
           </a>
           <a href="https://danielhdpro.github.io/" class="btn-lg btn-lg-cyan">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
@@ -938,11 +941,8 @@
           </a>
         </div>
 
-        <a
-          class="hero-sublink"
-          href="https://github.com/DanielHDPRO/DanielHDPRO.github.io/releases/latest/download/PrestaHD-Pro.apk"
-        >
-          ⬇ ¿Prefieres descarga directa? Bajar APK Android v85.24 (42 MB) →
+        <a class="hero-sublink" href="#cardPlay">
+          ▶ ¿Prefieres instalar desde Google Play Store (Prueba cerrada)? Clic aquí →
         </a>
 
         <div class="trust-row">
@@ -990,73 +990,52 @@
       <div class="sec-head reveal">
         <span class="sec-tag">Centro de Descarga Oficial</span>
         <h2>Elige cómo quieres usar PrestaHD Pro</h2>
-        <p>Instálala desde Google Play Store sin dar tu correo, bájala en APK directo o ábrela al instante desde iPhone y PC.</p>
+        <p>Descarga directa en 1 clic para Android, ábrela al instante en iPhone/PC o usa Google Play Store (Prueba cerrada).</p>
       </div>
 
       <div id="deviceBanner" class="device-banner"></div>
 
       <div class="dl-grid" id="dlGrid">
-        <!-- Card 1: Google Play Store -->
-        <div class="dl-card featured reveal" id="cardPlay">
-          <div style="display:flex;flex-direction:column;gap:12px;">
+        <!-- Card 1: Direct APK (1 single click!) -->
+        <div class="dl-card featured reveal" id="cardApk">
+          <div style="display:flex;flex-direction:column;gap:10px;">
             <div class="dl-top">
               <div class="dl-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.36.6 1.24 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               </div>
-              <span class="dl-badge">Recomendado · Play Store</span>
+              <span class="dl-badge">Más Rápido · 1 Solo Clic</span>
             </div>
-            <h3>Google Play Store (Android)</h3>
+            <h3>Android Directo (APK v85.24)</h3>
             <p class="desc">
-              Acceso oficial con <strong>actualizaciones automáticas</strong>. Solo haz estos 2 toques (no necesitas enviarnos tu correo):
+              <strong>Toca 1 sola vez</strong> y empieza a descargar al instante. Sin correos, sin grupos y sin pasos extras.
             </p>
           </div>
 
-          <div style="display:flex;flex-direction:column;gap:10px;">
-            <a
-              id="step1Btn"
-              class="step-btn step-1"
-              href="https://groups.google.com/g/prestahd-acceso"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="step-circle" id="step1Num">1</span>
-              <span>
-                Paso 1: Activar acceso gratuito
-                <small>Pulsa "Unirme al grupo" y regresa a esta página</small>
-              </span>
-            </a>
-
-            <a
-              id="step2Btn"
-              class="step-btn step-2"
-              href="https://play.google.com/apps/testing/com.prestahd.pro"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="step-circle">2</span>
-              <span>
-                Paso 2: Instalar en Google Play
-                <small>Pulsa "Convertirse en tester" → Descargar en Play Store</small>
-              </span>
-            </a>
-          </div>
+          <a
+            class="btn-lg btn-lg-primary"
+            style="width:100%;padding:14px 16px;font-size:14.5px;white-space:nowrap;"
+            href="https://github.com/DanielHDPRO/DanielHDPRO.github.io/releases/latest/download/PrestaHD-Pro.apk"
+          >
+            ⬇ Descargar PrestaHD Pro (42 MB)
+          </a>
 
           <ul class="mini-checklist">
-            <li>Actualizaciones automáticas de Google Play</li>
-            <li>Verificado y firmado oficialmente (v85.24)</li>
+            <li>Descarga directa inmediata sin registros</li>
+            <li>Abre el archivo → Permitir fuente → Instalar</li>
+            <li>APK oficial firmado (v85.24)</li>
           </ul>
         </div>
 
         <!-- Card 2: Web App -->
         <div class="dl-card reveal" id="cardWeb">
-          <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;flex-direction:column;gap:10px;">
             <div class="dl-top">
               <div class="dl-icon" style="background:rgba(6,182,212,0.14);color:#67e8f9;border-color:rgba(6,182,212,0.3);">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
               </div>
               <span class="dl-badge" style="background:rgba(6,182,212,0.14);color:#67e8f9;border-color:rgba(6,182,212,0.35);">iPhone · iPad · PC</span>
             </div>
-            <h3>Versión Web App</h3>
+            <h3>Versión Web (Sin Instalar)</h3>
             <p class="desc">
               Entra al instante desde Safari, Chrome o Edge con toda tu aplicación completa y sincronizada en tiempo real.
             </p>
@@ -1073,32 +1052,56 @@
           </ul>
         </div>
 
-        <!-- Card 3: Direct APK -->
-        <div class="dl-card reveal" id="cardApk">
-          <div style="display:flex;flex-direction:column;gap:12px;">
+        <!-- Card 3: Google Play Store (Secondary until Production unlocks) -->
+        <div class="dl-card reveal" id="cardPlay">
+          <div style="display:flex;flex-direction:column;gap:10px;">
             <div class="dl-top">
               <div class="dl-icon" style="background:rgba(245,158,11,0.14);color:#fbbf24;border-color:rgba(245,158,11,0.3);">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.36.6 1.24 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/></svg>
               </div>
-              <span class="dl-badge" style="background:rgba(245,158,11,0.14);color:#fbbf24;border-color:rgba(245,158,11,0.35);">1 Clic · Sin Tienda</span>
+              <span class="dl-badge" style="background:rgba(245,158,11,0.14);color:#fbbf24;border-color:rgba(245,158,11,0.35);">Prueba Cerrada · Play</span>
             </div>
-            <h3>APK Directo (Android)</h3>
+            <h3>Google Play Store (Opcional)</h3>
             <p class="desc">
-              ¿Prefieres instalar sin usar Play Store? Descarga el archivo oficial firmado <strong>v85.24</strong> directamente en 1 clic.
+              Si deseas recibir <strong>actualizaciones automáticas</strong> desde Play Store, completa estos 2 toques:
             </p>
           </div>
 
-          <a
-            class="btn-card-dark"
-            href="https://github.com/DanielHDPRO/DanielHDPRO.github.io/releases/latest/download/PrestaHD-Pro.apk"
-          >
-            ⬇ Bajar APK v85.24 (42 MB)
-          </a>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <a
+              id="step1Btn"
+              class="step-btn step-1"
+              style="padding:10px 12px;font-size:12.5px;"
+              href="https://groups.google.com/g/prestahd-acceso"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="step-circle" id="step1Num" style="width:22px;height:22px;font-size:11px;">1</span>
+              <span>
+                Paso 1: Unirme al grupo
+                <small>Toca "Unirme al grupo" y regresa</small>
+              </span>
+            </a>
+
+            <a
+              id="step2Btn"
+              class="step-btn step-2"
+              style="padding:10px 12px;font-size:12.5px;"
+              href="https://play.google.com/apps/testing/com.prestahd.pro"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="step-circle" style="width:22px;height:22px;font-size:11px;">2</span>
+              <span>
+                Paso 2: Abrir en Play Store
+                <small>Aceptar tester → Instalar app</small>
+              </span>
+            </a>
+          </div>
 
           <ul class="mini-checklist">
-            <li>Descarga instantánea en 1 toque</li>
-            <li>Abre el archivo → Permitir fuente → Instalar</li>
-            <li>Misma firma criptográfica oficial</li>
+            <li>Actualizaciones automáticas de Play</li>
+            <li>Ayuda a liberar acceso público</li>
           </ul>
         </div>
       </div>
@@ -1504,7 +1507,7 @@
         <h2>Lleva todo tu negocio en orden desde hoy</h2>
         <p>Descarga PrestaHD Pro v85.24 ahora y prueba los 12 módulos completos gratis durante 7 días.</p>
         <div class="cta-btns">
-          <a href="#descargar" class="btn-lg btn-lg-primary">▶ Descargar en Google Play</a>
+          <a href="https://github.com/DanielHDPRO/DanielHDPRO.github.io/releases/latest/download/PrestaHD-Pro.apk" class="btn-lg btn-lg-primary">⬇ Descargar Android (1 Clic)</a>
           <a href="https://danielhdpro.github.io/" class="btn-lg btn-lg-cyan">🌐 Abrir Versión iPhone / PC</a>
         </div>
       </div>
@@ -1553,18 +1556,18 @@
       var isAndroid = /Android/i.test(ua);
       var banner = document.getElementById("deviceBanner");
       var grid = document.getElementById("dlGrid");
-      var cardPlay = document.getElementById("cardPlay");
+      var cardApk = document.getElementById("cardApk");
       var cardWeb = document.getElementById("cardWeb");
 
-      if (isIOS && banner && grid && cardWeb && cardPlay) {
+      if (isIOS && banner && grid && cardWeb && cardApk) {
         banner.style.display = "block";
         banner.innerHTML = "📱 Detectamos <strong>iPhone / iPad</strong>: destacamos primero la <strong>Versión Web App</strong> optimizada para Safari.";
-        grid.insertBefore(cardWeb, cardPlay);
+        grid.insertBefore(cardWeb, cardApk);
         cardWeb.classList.add("featured");
-        cardPlay.classList.remove("featured");
+        cardApk.classList.remove("featured");
       } else if (isAndroid && banner) {
         banner.style.display = "block";
-        banner.innerHTML = "🤖 Detectamos <strong>Android</strong>: te recomendamos <strong>Google Play Store</strong> (Paso 1 → Paso 2) para recibir actualizaciones automáticas.";
+        banner.innerHTML = "🤖 Detectamos <strong>Android</strong>: toca el botón verde para descargar e instalar en <strong>1 solo clic</strong> (sin correos ni pasos extras).";
       }
 
       var step1 = document.getElementById("step1Btn");
