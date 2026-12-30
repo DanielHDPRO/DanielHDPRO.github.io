@@ -1,4 +1,4 @@
-const CACHE_NAME = "prestahd-pro-web-v85.17";
+const CACHE_NAME = "prestahd-pro-web-v85.24-iosfix";
 const CORE_ASSETS = [
   "/",
   "/index.html",
@@ -38,9 +38,13 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for HTML & JS bundles so updates arrive immediately, with cache fallback offline
+  // Network-first (bypassing HTTP cache on HTML navigations) so viewport/app updates arrive immediately on iPhone Safari
+  const networkFetch = req.mode === "navigate"
+    ? fetch(req.url, { cache: "no-store" })
+    : fetch(req);
+
   event.respondWith(
-    fetch(req)
+    networkFetch
       .then((res) => {
         if (res && res.status === 200 && res.type === "basic") {
           const clone = res.clone();
