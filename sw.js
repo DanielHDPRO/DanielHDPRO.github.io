@@ -1,4 +1,4 @@
-const CACHE_NAME = "prestahd-pro-web-v85.16";
+const CACHE_NAME = "prestahd-pro-web-v85.17";
 const CORE_ASSETS = [
   "/",
   "/index.html",
